@@ -37,3 +37,9 @@ variable "cognito_logout_urls" {
   description = "Allowed Cognito OAuth logout URLs"
   type        = list(string)
 }
+
+variable "alarm_email" {
+  description = "Email address to receive CloudWatch alarm notifications (optional)"
+  type        = string
+  default     = ""
+}

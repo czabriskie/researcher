@@ -52,3 +52,8 @@ output "result_queue_url" {
   description = "SQS result queue URL"
   value       = module.queues.result_queue_url
 }
+
+output "alarms_sns_topic_arn" {
+  description = "SNS topic ARN used for CloudWatch alarm notifications"
+  value       = module.observability.sns_topic_arn
+}

@@ -134,3 +134,18 @@ module "frontend" {
   frontend_bucket_arn             = module.storage.frontend_bucket_arn
   frontend_bucket_regional_domain = module.storage.frontend_bucket_regional_domain
 }
+
+module "observability" {
+  source  = "./modules/observability"
+  project = var.project
+  env     = var.env
+
+  lambda_function_names = {
+    for k, arn in module.compute.function_arns :
+    k => "${var.project}-${replace(k, "_", "-")}-${var.env}"
+  }
+
+  task_dlq_name   = "${var.project}-task-queue-dlq-${var.env}"
+  result_dlq_name = "${var.project}-result-queue-dlq-${var.env}"
+  alarm_email     = var.alarm_email
+}
