@@ -1,0 +1,3 @@
+pytest>=8.0
+pytest-mock>=3.12
+moto[sqs,secretsmanager,s3]>=5.0
